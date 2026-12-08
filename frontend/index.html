@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf5ea">
+  <title>Timeline — студия историй</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" type="module"></script>
+</head>
+<body>
+  <div id="notice" role="status" aria-live="polite"></div>
+  <main id="app" aria-busy="true"></main>
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="editor-form">
+      <div class="dialog-head"><h2 id="editor-title"></h2><button type="button" class="icon-btn" id="cancel-editor" aria-label="Закрыть">×</button></div>
+      <div id="editor-fields"></div>
+      <p id="editor-error" class="error" role="alert"></p>
+      <div class="dialog-actions">
+        <button type="button" class="danger" id="remove-item" hidden>Удалить</button>
+        <button class="primary" type="submit">Сохранить</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="share-dialog" aria-labelledby="share-heading">
+    <div class="dialog-head"><h2 id="share-heading">Ссылка для чтения</h2><button type="button" data-action="share-close" class="icon-btn" aria-label="Закрыть окно публикации">×</button></div>
+    <p class="share-help">Выбери, что показать. Ссылка откроет сохранённую копию. Авторские заметки видны только тебе.</p>
+    <form>
+      <label>Название публикации<input name="title" maxlength="100" required></label>
+      <button type="button" data-action="share-all" class="plain">Выбрать всё показанное</button>
+      <div id="share-choices"></div>
+      <p class="error" role="alert"></p>
+      <button type="submit" class="primary">Создать ссылку</button>
+    </form>
+    <div id="share-url" hidden>
+      <label>Готовая ссылка<input type="url" readonly></label>
+      <button type="button" data-action="share-copy">Скопировать</button>
+      <a target="_blank" rel="noopener noreferrer">Открыть для чтения ↗</a>
+    </div>
+    <div id="share-history"></div>
+  </dialog>
+</body>
+</html>
