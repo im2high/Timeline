@@ -101,13 +101,13 @@ button.danger { color: var(--danger); }
 .nav-chevron, .character-link::after { width: 6px; height: 6px; border: solid currentColor; border-width: 1.5px 1.5px 0 0; transform: rotate(45deg); }
 .card-arrow { position: absolute; right: 17px; bottom: 24px; color: var(--blue); }
 .home-empty { align-self: start; padding: 17px 0 22px; font-size: .96rem; }
-.demo-note { align-self: start; display: flex; align-items: center; gap: 18px; margin-top: 23px; padding: 19px; background: var(--paper); border: 1px solid var(--line); border-radius: 9px; }
-.demo-note-copy { flex: 1; min-width: 0; }
+.demo-note { align-self: start; margin-top: 23px; padding: 19px; background: var(--paper); border: 1px solid var(--line); border-radius: 9px; }
 .demo-note h2 { font-size: 1.14rem; }
-.demo-note p { margin-top: 9px; font-size: .9rem; }
-.demo-note button.plain { margin: 9px 0 -3px; padding-inline: 0; text-decoration: underline; text-underline-offset: 4px; }
+.demo-example { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+.demo-example h3 { font: 650 .91rem/1.35 var(--sans); letter-spacing: normal; }
+.demo-example p { margin-top: 4px; font-size: .87rem; }
+.demo-example button.plain { margin: 5px 0 -3px; padding-inline: 0; text-decoration: underline; text-underline-offset: 4px; }
 .demo-note button.plain:hover { background: transparent; color: var(--clay); }
-.demo-note-art { width: 38%; max-width: 235px; aspect-ratio: 4/3; flex: none; overflow: hidden; border-radius: 5px; }
 .feedback { margin-top: 27px; padding: 11px 0 0; border-top: 1px solid var(--line); max-width: 660px; color: var(--blue-dark); }
 .feedback > summary { width: fit-content; font-size: .87rem; }
 .feedback form, .feedback-history { display: grid; gap: 9px; margin-top: 12px; }
@@ -221,8 +221,7 @@ dialog::backdrop { background: #2839498c; }
 @media (min-width: 920px) {
   .stage:has(.home-heading) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(235px, 270px); column-gap: 21px; }
   .home-heading, .feedback { grid-column: 1/-1; }
-  .demo-note { margin-top: 0; flex-direction: column; align-items: stretch; }
-  .demo-note-art { width: 100%; margin-inline: auto; }
+  .demo-note { margin-top: 0; }
 }
 @media (max-width: 795px) {
   .workspace-grid { grid-template-columns: minmax(0, 1fr); gap: 15px; }

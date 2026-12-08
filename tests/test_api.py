@@ -110,6 +110,39 @@ def test_demo_feedback_and_service_status(client):
     assert "/api/relations/" in client.get("/openapi.json").json()["paths"]
 
 
+def test_dune_demo_creates_an_independent_world(client):
+    register(client)
+    url = "/api/demo?example=dune"
+    response = client.post(url)
+    assert response.status_code == 201
+    world_id = response.json()["id"]
+    assert response.json()["title"] == "Дюна Фрэнка Герберта"
+    data = client.get(f"/api/universes/{world_id}/workspace").json()
+    events, people, links, eras = (data[key] for key in ("events", "characters", "relations", "plotlines"))
+    assert (len(events), len(people), len(links), len(eras)) == (13, 12, 25, 3)
+    assert events[0]["title"] == "Расселение человечества"
+    assert events[-1]["title"] == "Новая Дюна и открытый финал"
+    assert [event["after_event_id"] for event in events] == [None, *[event["id"] for event in events[:-1]]]
+    assert {track for event in events for track in event["plotline_ids"]} == {era["id"] for era in eras}
+    node_ids = {"character": {person["id"] for person in people}, "event": {event["id"] for event in events}}
+    assert {link["target_type"] for link in links} == {"character", "event"}
+    for link in links:
+        assert link["source_id"] in node_ids[link["source_type"]]
+        assert link["target_id"] in node_ids[link["target_type"]]
+    assert data["portrait_ids"] == []
+    assert all(event["author_notes"] is None for event in events)
+    assert client.post("/api/demo?example=unknown").status_code == 422
+
+    assert client.put(f"/api/universes/{world_id}", json={"title": "Моя Дюна"}).status_code == 200
+    with TestClient(app) as another_client:
+        register(another_client)
+        assert another_client.get(f"/api/universes/{world_id}/workspace").status_code == 404
+        another = another_client.post(url)
+        assert another.status_code == 201
+        assert another.json()["id"] != world_id
+        assert another.json()["title"] == "Дюна Фрэнка Герберта"
+
+
 def test_password_hash():
     from auth import password_digest, verify_password
 

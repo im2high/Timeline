@@ -1,9 +1,18 @@
 from datetime import date
 
+from dune_demo import populate_dune_demo
 from models import Character, Event, EventPlotline, Plotline, Relation, Universe
 
 
-def populate_demo(db, owner):
+def populate_demo(db, owner, example="aurora"):
+    populate = populate_dune_demo if example == "dune" else populate_aurora_demo
+    universe = populate(db, owner)
+    db.commit()
+    db.refresh(universe)
+    return universe
+
+
+def populate_aurora_demo(db, owner):
     universe = Universe(
         user_id=owner.id, created_at=date.today(), title="Архипелаг Аврора",
         description="Острова над облаками, древние маяки и экспедиции, меняющие карту мира.",
@@ -59,6 +68,4 @@ def populate_demo(db, owner):
                  ends_on=date(2171, 11, 20) if label == "Наставник" else None)
         for source, kind, target, label in links
     ])
-    db.commit()
-    db.refresh(universe)
     return universe

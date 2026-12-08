@@ -9,6 +9,11 @@ import {
   worldCover, worldSettingsView, worldStart,
 } from "./universe-settings.js";
 
+const examples = [
+  {key:"aurora", title:demoTitle, description:"Острова над облаками, древний маяк и экспедиция за облачную границу."},
+  {key:"dune", title:"Дюна Фрэнка Герберта", description:"Хронология шести романов и связи персонажей. Есть спойлеры."},
+];
+
 const app = document.querySelector("#app");
 const notice = document.querySelector("#notice");
 const editor = document.querySelector("#editor");
@@ -118,7 +123,16 @@ function renderHome() {
       <span class="card-arrow nav-chevron" aria-hidden="true"></span>
     </a>`;
   }).join("");
-  const hasDemo = state.worlds.some(world => world.title === demoTitle);
+  const exampleCards = examples.map(({key, title, description}) => {
+    const alreadyAdded = state.worlds.some(world => world.title === title);
+    const label = alreadyAdded ? "Создать ещё одну копию" : "Открыть пример";
+    return `
+      <div class="demo-example">
+        <h3>${escape(title)}</h3>
+        <p>${escape(description)}</p>
+        ${action(label, "demo", "plain", `data-example="${key}" aria-label="${label} «${escape(title)}»"`)}
+      </div>`;
+  }).join("");
   const history = (state.feedback ?? []).map(item => `<div><small>${formatDate(item.created_at)}</small><p>${escape(item.message)}</p></div>`).join("");
   document.querySelector("#stage").innerHTML = `
     <section class="home-heading">
@@ -126,13 +140,9 @@ function renderHome() {
       ${action("+ Новая вселенная", "new-universe", "primary")}
     </section>
     ${worlds ? `<div class="home-worlds">${worlds}</div>` : '<p class="home-empty">Создай первую вселенную или попробуй редактор на готовом примере.</p>'}
-    <section class="demo-note">
-      <div class="demo-note-copy">
-        <h2>Демонстрационная вселенная</h2>
-        <p>«Архипелаг Аврора» с готовыми событиями, персонажами и связями.</p>
-        ${action(hasDemo ? "Создать ещё одну копию" : "Открыть пример", "demo", "plain")}
-      </div>
-      ${hasDemo ? "" : `<div class="demo-note-art">${auroraCover}</div>`}
+    <section class="demo-note" aria-labelledby="demo-heading">
+      <h2 id="demo-heading">Готовые примеры</h2>
+      ${exampleCards}
     </section>
     <details class="feedback">
       <summary>Обратная связь</summary>
@@ -742,7 +752,7 @@ app.addEventListener("click", event => {
     });
   } else if (key === "demo") {
     busy(button, async () => {
-      const world = await api("/api/demo", "POST");
+      const world = await api(`/api/demo?example=${button.dataset.example}`, "POST");
       state.worlds.push(world);
       await navigate(worldStart(world));
     });

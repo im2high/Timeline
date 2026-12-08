@@ -1,6 +1,6 @@
 from datetime import date
 from hashlib import sha256
-from typing import Annotated
+from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from sqlalchemy import and_, delete, func, or_, select
@@ -273,9 +273,9 @@ def delete_relation(item_id: int, db: Db, owner: Owner):
 
 
 @router.post("/demo", response_model=s.UniverseOut, status_code=201, tags=["Вселенные"])
-def create_demo(db: Db, owner: Owner):
+def create_demo(db: Db, owner: Owner, example: Literal["aurora", "dune"] = "aurora"):
     from demo import populate_demo
-    return populate_demo(db, owner)
+    return populate_demo(db, owner, example)
 
 
 @router.get("/activity", response_model=s.ActivityOut, tags=["Обратная связь"])
